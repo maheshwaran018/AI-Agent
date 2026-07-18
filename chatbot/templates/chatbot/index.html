@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahesh AI Assistant</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+
+height:100vh;
+overflow:hidden;
+background:
+radial-gradient(circle at top,#222,#111,#000);
+
+overflow:hidden;
+background-size:400% 400%;
+animation:bg 15s ease infinite;
+
+}
+
+@keyframes bg{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+.glass{
+
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.1);
+
+}
+
+.chat{
+
+height:calc(100vh - 145px);
+overflow:auto;
+padding:25px;
+
+}
+
+.chat::-webkit-scrollbar{
+width:8px;
+}
+
+.chat::-webkit-scrollbar-thumb{
+
+background:#6366f1;
+border-radius:20px;
+
+}
+
+.msg{
+
+animation:slide .35s ease;
+margin-bottom:18px;
+
+}
+
+@keyframes slide{
+
+from{
+opacity:0;
+transform:translateY(25px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.user{
+
+display:flex;
+justify-content:flex-end;
+
+}
+
+.bot{
+
+display:flex;
+justify-content:flex-start;
+
+}
+
+.bubble{
+
+padding:16px 22px;
+border-radius:22px;
+max-width:75%;
+color:white;
+line-height:1.6;
+position:relative;
+
+}
+
+.user .bubble{
+
+background:linear-gradient(135deg,#2563eb,#3b82f6);
+border-bottom-right-radius:5px;
+
+}
+
+.bot .bubble{
+
+background:linear-gradient(135deg,#7c3aed,#4f46e5);
+border-bottom-left-radius:5px;
+box-shadow:
+0 0 20px rgba(0, 0, 0, 0.08);
+
+}
+
+header{
+
+height:75px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:28px;
+font-weight:bold;
+
+color:white;
+
+letter-spacing:2px;
+
+background:rgba(0,0,0,.25);
+
+backdrop-filter:blur(15px);
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+footer{
+
+height:70px;
+
+padding:12px;
+
+background:rgba(0,0,0,.2);
+
+backdrop-filter:blur(15px);
+
+display:flex;
+justify-content:center;
+
+}
+
+.input-area{
+    width:100%;
+    max-width:900px;
+
+    display:flex;
+    align-items:center;
+
+    padding:6px;
+
+    border-radius:60px;
+
+    background:rgba(20,20,20,.9);
+
+    border:1px solid rgba(0, 0, 0, 0.08);
+
+    overflow:hidden;
+
+    transition:.3s ease;
+}
+
+.input-area:focus-within{
+
+    border-color:#7c3aed;
+
+    box-shadow:
+        0 0 12px rgba(4, 4, 4, 0.5),
+        0 0 35px rgba(0, 0, 0, 0.25);
+
+}
+
+.input-area:hover{
+
+    border-color:rgba(0, 0, 0, 0.4);
+
+}
+
+.input-area:focus-within{
+
+    border-color:#6366f1;
+
+    box-shadow:
+        0 0 15px rgba(4, 4, 5, 0.4),
+        0 0 35px rgba(0, 0, 0, 0.25);
+
+    transform:translateY(-2px);
+
+}
+.input-area input{
+
+    flex:1;
+
+    border:none;
+    outline:none;
+    box-shadow:none;
+
+    background:transparent;
+
+    color:white;
+
+    font-size:17px;
+
+    padding:16px 22px;
+
+}
+
+.input-area input:focus{
+
+    outline:none;
+    box-shadow:none;
+
+}
+.input-area input::placeholder{
+
+    color:#9ca3af;
+    font-size:16px;
+
+}
+input{
+
+flex:1;
+padding:15px 20px;
+border:none;
+outline:none;
+border-radius:18px;
+background:rgba(255,255,255,.08);
+color:white;
+font-size:16px;
+transition:.3s;
+
+}
+
+input:focus{
+
+box-shadow:0 0 15px #070708;
+
+}
+
+button{
+
+width:130px;
+
+border:none;
+
+cursor:pointer;
+
+font-weight:bold;
+
+font-size:16px;
+
+color:white;
+
+border-radius:18px;
+
+background:
+linear-gradient(135deg,#4f46e5,#9333ea);
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:translateY(-2px) scale(1.05);
+
+box-shadow:
+0 0 20px #000000;
+
+}
+
+.typing{
+
+display:flex;
+gap:5px;
+padding:12px 18px;
+
+}
+
+.typing span{
+
+width:10px;
+height:10px;
+border-radius:50%;
+background:white;
+animation:bounce 1s infinite;
+
+}
+
+.typing span:nth-child(2){
+animation-delay:.2s;
+}
+
+.typing span:nth-child(3){
+animation-delay:.4s;
+}
+
+@keyframes bounce{
+
+0%,80%,100%{
+transform:scale(0);
+}
+
+40%{
+transform:scale(1);
+}
+
+}
+
+/* Floating particles */
+
+.particle{
+
+position:absolute;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.15);
+
+animation:float linear infinite;
+
+}
+
+@keyframes float{
+
+from{
+
+transform:translateY(100vh);
+
+}
+
+to{
+
+transform:translateY(-100px);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<header>
+
+MAHESH AI ASSISTANT
+
+</header>
+
+<div id="chat-box" class="chat">
+
+</div>
+
+<footer>
+
+<div class="input-area">
+
+<input
+id="user-input"
+placeholder="   Ask anything...">
+
+<button onclick="sendMessage()">
+
+Send
+
+</button>
+
+</div>
+
+</footer>
+
+<script>
+
+const chat=document.getElementById("chat-box");
+
+const input=document.getElementById("user-input");
+
+function addMessage(text,user){
+
+let div=document.createElement("div");
+
+div.className="msg "+(user?"user":"bot");
+
+div.innerHTML=`
+<div class="bubble">
+${text.replace(/\n/g,"<br>")}
+</div>
+`;
+
+chat.appendChild(div);
+
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+async function sendMessage(){
+
+const msg=input.value.trim();
+
+if(!msg)return;
+
+addMessage(msg,true);
+
+input.value="";
+
+const typing=document.createElement("div");
+
+typing.className="msg bot";
+
+typing.id="typing";
+
+typing.innerHTML=`
+<div class="bubble typing">
+<span></span>
+<span></span>
+<span></span>
+</div>
+`;
+
+chat.appendChild(typing);
+
+chat.scrollTop=chat.scrollHeight;
+
+try{
+
+const response=await fetch("/api/chat/",{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":"application/json"
+
+},
+
+body:JSON.stringify({
+
+message:msg,
+
+thread_id:"user1"
+
+})
+
+});
+
+const data=await response.json();
+
+typing.remove();
+
+addMessage(data.response,false);
+
+}
+catch{
+
+typing.remove();
+
+addMessage("Connection Error!",false);
+
+}
+
+}
+
+input.addEventListener("keypress",function(e){
+
+if(e.key==="Enter"){
+
+sendMessage();
+
+}
+
+});
+
+// Floating Particles
+
+const p=document.getElementById("particles");
+
+for(let i=0;i<45;i++){
+
+let s=document.createElement("span");
+
+s.className="particle";
+
+let size=Math.random()*6+2;
+
+s.style.width=size+"px";
+
+s.style.height=size+"px";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.animationDuration=10+Math.random()*20+"s";
+
+s.style.animationDelay=Math.random()*10+"s";
+
+p.appendChild(s);
+
+}
+
+</script>
+
+</body>
+</html>
