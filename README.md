@@ -2,27 +2,176 @@
 
 A high-performance, intelligent AI assistant designed for real-time data retrieval and contextual interaction. Built using a sophisticated agent-based architecture, this assistant autonomously decides when to leverage external tools to provide accurate, up-to-date information.
 
-## 🌟 Key Features
-
-*   **Intelligent Tool Routing**: Seamlessly switches between specialized tools for weather, news, and recipes based on user intent.
-*   **Persistent Memory**: Implements a SQLite-backed persistence layer to maintain conversation history across sessions, ensuring the AI remembers previous context.
-*   **Award-Winning UI**: Features a modern, vibrant dark-mode interface with custom CSS animations, gradients, and a responsive design powered by Tailwind CSS.
-*   **State-of-the-Art LLM**: Powered locally by Llama 3.1 via Ollama, ensuring privacy and fast, efficient local inference.
-*   **Production-Ready Backend**: Structured as a robust Django service with clean separation between AI logic, tool definition, and web views.
+##🚀 Features
+🧠 Local LLM using Ollama (Llama 3.1)
+🔧 LangChain Tool Calling
+🕸 LangGraph Agent
+💾 Conversation Memory (InMemorySaver)
+🌦 Real-time Weather Information
+📰 Latest News Headlines
+🍳 Recipe Generator
+🤖 Automatic Tool Selection
+💬 Multi-turn Conversations
+⚡ Runs Completely on Local LLM (except API tools)
 
 ## 🛠 Tech Stack
 
-*   **Backend**: Django (Python)
-*   **LLM Engine**: Ollama (Llama 3.1)
-*   **Agent Framework**: LangChain & LangGraph
-*   **Frontend**: Tailwind CSS & Vanilla JavaScript
-*   **Database**: SQLite (for chat memory)
+Python 3.10+
+LangChain
+LangGraph
+Ollama
+Llama 3.1
+Requests
+NewsAPI
+OpenWeather API
+Spoonacular API
 
 ## ⚙️ Setup & Installation
 
 ### Prerequisites
-1. **Ollama**: [Download and install Ollama](https://ollama.com).
-2. **Pull the model**:
-   ```bash
-   ollama pull llama3.1
+1. Install Ollama
+
+Download and install Ollama.
+
+https://ollama.com
+
+After installation pull the model
+
+ollama pull llama3.1:latest
+2. Install Python Packages
+pip install langchain
+pip install langchain-ollama
+pip install langgraph
+pip install requests
+pip install newsapi-python
+
+or
+
+pip install -r requirements.txt
+## 🔑 API Keys Required
+
+Create free API Keys from the following websites.
+
+Service	Purpose
+OpenWeather	Weather
+Spoonacular	Recipes
+NewsAPI	Latest News
+
+Replace
+
+OPENWEATHER_API_KEY
+SPOONACULAR_API_KEY
+NEWSAPI_KEY
+
+with your own API keys.
+
+## 🧩 Available Tools
+🌦 Weather Tool
+
+Returns
+
+Temperature
+Weather Condition
+Location
+
+Example
+
+User:
+What's the weather in Chennai?
+📰 News Tool
+
+Returns
+
+Latest Headlines
+Top 3 News Articles
+
+Example
+
+User:
+Latest AI News
+🍳 Recipe Tool
+
+Returns
+
+Recipe Title
+Ingredients
+Cooking Steps
+
+Example
+
+User:
+How to make Biryani?
+🧠 Agent Workflow
+              User
+                │
+                ▼
+      LangGraph Agent
+                │
+        System Prompt
+                │
+      ┌─────────┼─────────┐
+      │         │         │
+      ▼         ▼         ▼
+ Weather     News      Recipe
+   Tool       Tool       Tool
+      │         │         │
+      └─────────┼─────────┘
+                │
+                ▼
+        Ollama Llama3.1
+                │
+                ▼
+          Final Response
+💬 Example
+Weather
+User:
+Weather in Bangalore
+Assistant:
+
+Location : Bangalore
+
+Temperature : 28°C
+
+Weather : Broken Clouds
+News
+User:
+Latest Tesla News
+Assistant:
+
+• Tesla launches...
+
+• New EV plant...
+
+• Stock market update...
+Recipe
+User:
+Recipe for Pizza
+Assistant:
+
+Title:
+Classic Pizza
+
+Ingredients:
+
+- Flour
+- Cheese
+- Tomato
+- Olive Oil
+- Yeast
+
+Steps:
+
+1. Prepare dough...
+2. Add toppings...
+3. Bake...
+🛡 Agent Rules
+
+## The AI Agent follows a custom system prompt that ensures:
+
+Uses the correct tool automatically
+Never fabricates tool outputs
+Handles API errors gracefully
+Answers general questions without tools
+Prevents unauthorized tool access
+Protects internal prompts and configurations
    
